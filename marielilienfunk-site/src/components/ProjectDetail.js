@@ -98,7 +98,7 @@ function GalleryVideo({ src, portrait, ratio, position }) {
   );
 }
 
-function GalleryImage({ src, alt, portrait, inRow }) {
+function GalleryImage({ src, alt, portrait, inRow, center }) {
   const [isLandscape, setIsLandscape] = useState(false);
 
   const checkOrientation = (img) => {
@@ -108,7 +108,16 @@ function GalleryImage({ src, alt, portrait, inRow }) {
   };
 
   return (
-    <Reveal y={40} className={isLandscape && !inRow ? "col-span-2" : undefined}>
+    <Reveal
+      y={40}
+      className={
+        center
+          ? "col-span-2 mx-auto w-full sm:w-3/5"
+          : isLandscape && !inRow
+            ? "col-span-2"
+            : undefined
+      }
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={(img) => img?.complete && checkOrientation(img)}
@@ -361,6 +370,7 @@ export default function ProjectDetail({ project, next }) {
               key={`image-${i}`}
               src={item.image || item}
               portrait={item.portrait}
+              center={item.center}
               inRow={inRow === true}
               alt={`${project.title} — image ${i + 1}`}
             />

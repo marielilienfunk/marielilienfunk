@@ -156,6 +156,7 @@ export const projects = [
       },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-film.mp4", ratio: "16 / 9" },
       "/images/chop-chop-bloom/chop-chop-bloom-stationery.jpg",
+      { image: "/images/chop-chop-bloom/chop-chop-bloom-postcard.jpg", center: true },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-website.mp4", ratio: "1600 / 1108" },
     ],
   },
