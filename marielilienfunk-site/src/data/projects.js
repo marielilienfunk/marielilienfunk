@@ -108,18 +108,22 @@ export const projects = [
       "Chop Chop Bloom is an luxurious urban gardening brand, selling high quality secateurs. The idea of the brand is to give gardening a fashionable twist and enhance its fun and playful sides, while being extraordinarily chic doing so.",
     tags: ["Design & Branding", "Photography"],
     cover: "/images/chop-chop-bloom/chop-chop-bloom-cover.jpg",
-    // Reihenfolge wie im Ordner (1–10)
+    // Reihenfolge wie im Ordner (1–9)
     gallery: [
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-cards.mp4", portrait: true, center: true },
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-karten-laufband.mp4", ratio: "16 / 9" },
+      { video: "/images/chop-chop-bloom/chop-chop-bloom-cards.mp4", portrait: true },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-cards-v2.mp4", portrait: true },
+      { video: "/images/chop-chop-bloom/chop-chop-bloom-karten-laufband.mp4", ratio: "16 / 9" },
       { image: "/images/chop-chop-bloom/chop-chop-bloom-raster.jpg", portrait: true },
-      "/images/chop-chop-bloom/chop-chop-bloom-shears-detail.jpg",
       { image: "/images/chop-chop-bloom/chop-chop-bloom-postcard-v2.jpg", portrait: true },
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-slideshow.mp4", portrait: true },
+      "/images/chop-chop-bloom/chop-chop-bloom-shears-detail.jpg",
+      {
+        row: [
+          { video: "/images/chop-chop-bloom/chop-chop-bloom-slideshow.mp4", portrait: true, ratio: "4 / 5" },
+          { video: "/images/chop-chop-bloom/chop-chop-bloom-garden-shears.mp4", portrait: true, ratio: "1 / 1" },
+        ],
+        cols: "0.8fr 1fr",
+      },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-film.mp4", ratio: "16 / 9" },
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-garden-shears.mp4", portrait: true, ratio: "1 / 1" },
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-description.mp4", portrait: true, ratio: "1 / 1" },
     ],
   },
   {
