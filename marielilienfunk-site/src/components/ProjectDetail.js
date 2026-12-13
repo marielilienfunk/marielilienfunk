@@ -18,7 +18,7 @@ function useInView(ref, margin = "300px 0px") {
   return inView;
 }
 
-function GalleryVideo({ src, portrait, ratio, position }) {
+function GalleryVideo({ src, portrait, ratio, position, center }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [asImage, setAsImage] = useState(false);
@@ -61,12 +61,13 @@ function GalleryVideo({ src, portrait, ratio, position }) {
   const className = "w-full h-full object-cover";
 
   return (
-    <Reveal y={40} className={portrait ? undefined : "col-span-2"}>
+    // center: allein in der Reihe, mittig in Spaltenbreite
+    <Reveal y={40} className={portrait && !center ? undefined : "col-span-2"}>
       <div
         ref={containerRef}
         className={`overflow-hidden rounded-2xl bg-black/5 ${
           portrait && !ratio ? "aspect-[4/5]" : ""
-        }`}
+        } ${center ? "mx-auto w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)]" : ""}`}
         style={ratio ? { aspectRatio: ratio } : undefined}
       >
         {isNear &&
@@ -364,6 +365,7 @@ export default function ProjectDetail({ project, next }) {
               portrait={item.portrait}
               ratio={item.ratio}
               position={item.position}
+              center={item.center}
             />
           ) : (
             <GalleryImage
