@@ -18,33 +18,33 @@ function useInView(ref, margin = "300px 0px") {
   return inView;
 }
 
+// Gibt Puffer und Decoder eines <video> frei, sobald es aus dem DOM fliegt —
+// sonst hält vor allem Safari/iOS den Speicher fest, bis der Tab abstürzt.
+function releaseVideo(video) {
+  if (!video) return;
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+
 function GalleryVideo({ src, portrait, ratio, position, center }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
-  const [asImage, setAsImage] = useState(false);
-  const [isNear, setIsNear] = useState(false);
 
-  // Safari legt bei blockiertem Autoplay einen Playbutton über <video>. Als
-  // <img> spielt Safari MP4s ohne Button in Dauerschleife ab.
-  useEffect(() => {
-    setAsImage(/^((?!chrome|android).)*safari/i.test(navigator.userAgent));
-  }, []);
-
-  // Videos erst kurz vor dem Sichtbereich laden und nur abspielen, solange sie
-  // zu sehen sind — sonst dekodiert der Browser alle Videos gleichzeitig.
-  const inView = useInView(containerRef);
-  useEffect(() => {
-    if (inView) setIsNear(true);
-  }, [inView]);
+  // Nur Videos in der Nähe des Sichtbereichs existieren überhaupt, und nur
+  // sichtbare laufen. So bleibt der Speicher auch nach langem Scrollen konstant.
+  const near = useInView(containerRef, "120% 0px");
+  const visible = useInView(containerRef, "0px");
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (!inView) {
+    if (!visible) {
       video.pause();
       return;
     }
-    // Falls der Browser Autoplay blockiert, startet das Video bei der ersten Berührung.
+    // Falls der Browser Autoplay blockiert (z. B. iPhone im Stromsparmodus),
+    // startet das Video bei der ersten Berührung.
     const play = () => {
       video.muted = true;
       video.play().catch(() => {});
@@ -56,9 +56,13 @@ function GalleryVideo({ src, portrait, ratio, position, center }) {
       document.removeEventListener("touchend", play);
       document.removeEventListener("click", play);
     };
-  }, [asImage, isNear, inView]);
+  }, [near, visible]);
 
-  const className = "w-full h-full object-cover";
+  useEffect(() => {
+    if (!near) return;
+    const video = videoRef.current;
+    return () => releaseVideo(video);
+  }, [near]);
 
   return (
     // center: allein in der Reihe, mittig in Spaltenbreite
@@ -70,30 +74,18 @@ function GalleryVideo({ src, portrait, ratio, position, center }) {
         } ${center ? "mx-auto w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)]" : ""}`}
         style={ratio ? { aspectRatio: ratio } : undefined}
       >
-        {isNear &&
-          (asImage ? (
-            inView && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={src}
-              alt=""
-              className={className}
-              style={{ objectPosition: position }}
-              onError={() => setAsImage(false)}
-            />
-            )
-          ) : (
-            <video
-              ref={videoRef}
-              src={src}
-              className={className}
-              style={{ objectPosition: position }}
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          ))}
+        {near && (
+          <video
+            ref={videoRef}
+            src={src}
+            className="w-full h-full object-cover"
+            style={{ objectPosition: position }}
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        )}
       </div>
     </Reveal>
   );
@@ -138,7 +130,7 @@ function GalleryImage({ src, alt, portrait, inRow, center }) {
 // Ein Medium in der Galerie: Bild im Originalformat (mittig, ganz sichtbar)
 // oder Video. Videos laufen nur, solange ihr Slide sichtbar ist, und starten
 // beim Hinblättern von vorn.
-function CarouselSlide({ src, isVideo, active, load, asImage }) {
+function CarouselSlide({ src, isVideo, active, load }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -153,8 +145,14 @@ function CarouselSlide({ src, isVideo, active, load, asImage }) {
     }
   }, [active, load]);
 
+  useEffect(() => {
+    if (!load) return;
+    const video = videoRef.current;
+    return () => releaseVideo(video);
+  }, [load]);
+
   if (!load) return null;
-  if (isVideo && !asImage) {
+  if (isVideo) {
     return (
       <video
         ref={videoRef}
@@ -174,11 +172,7 @@ function CarouselSlide({ src, isVideo, active, load, asImage }) {
       alt=""
       draggable={false}
       decoding="async"
-      className={
-        isVideo
-          ? "h-full w-full object-cover"
-          : "max-h-full max-w-full rounded-2xl object-contain"
-      }
+      className="max-h-full max-w-full rounded-2xl object-contain"
     />
   );
 }
@@ -214,14 +208,10 @@ function GalleryCarousel({ items, ratio = "4 / 5", center }) {
   const swipe = useRef(null);
   const [index, setIndex] = useState(0);
   const [isNear, setIsNear] = useState(false);
-  const [asImage, setAsImage] = useState(false);
   const inView = useInView(ref);
   const n = items.length;
   const go = (d) => setIndex((i) => (i + d + n) % n);
 
-  useEffect(() => {
-    setAsImage(/^((?!chrome|android).)*safari/i.test(navigator.userAgent));
-  }, []);
   useEffect(() => {
     if (inView) setIsNear(true);
   }, [inView]);
@@ -264,10 +254,9 @@ function GalleryCarousel({ items, ratio = "4 / 5", center }) {
                   active={inView && i === index}
                   load={
                     isVideo
-                      ? isNear && (!asImage || (inView && i === index))
+                      ? inView && Math.min((i - index + n) % n, (index - i + n) % n) <= 1
                       : isNear && Math.min((i - index + n) % n, (index - i + n) % n) <= 2
                   }
-                  asImage={asImage}
                 />
               </div>
             );
