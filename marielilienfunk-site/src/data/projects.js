@@ -111,8 +111,7 @@ export const projects = [
     // Reihenfolge wie im Ordner (1–11)
     gallery: [
       { video: "/images/chop-chop-bloom/chop-chop-bloom-cards.mp4", portrait: true },
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-flower-card.mp4", portrait: true },
-      { image: "/images/chop-chop-bloom/chop-chop-bloom-raster.jpg", portrait: true, center: true },
+      { image: "/images/chop-chop-bloom/chop-chop-bloom-raster.jpg", portrait: true },
       "/images/chop-chop-bloom/chop-chop-bloom-shears-detail-v2.jpg",
       { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-swatches.mp4", portrait: true },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-cards-v2.mp4", portrait: true },
