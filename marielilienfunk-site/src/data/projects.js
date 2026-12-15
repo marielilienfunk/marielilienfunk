@@ -111,21 +111,22 @@ export const projects = [
     // Reihenfolge wie im Ordner (1–11)
     gallery: [
       { video: "/images/chop-chop-bloom/chop-chop-bloom-cards.mp4", portrait: true },
-      { image: "/images/chop-chop-bloom/chop-chop-bloom-raster.jpg", portrait: true },
+      { video: "/images/chop-chop-bloom/chop-chop-bloom-flower-card.mp4", portrait: true },
+      { image: "/images/chop-chop-bloom/chop-chop-bloom-raster.jpg", portrait: true, center: true },
       "/images/chop-chop-bloom/chop-chop-bloom-shears-detail-v2.jpg",
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-swatches.mp4", portrait: true },
-      { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-cards-v2.mp4", portrait: true },
+      { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-swatches.mp4", portrait: true, center: true },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-karten-laufband-ig.mp4", ratio: "16 / 9" },
       { video: "/images/chop-chop-bloom/chop-chop-bloom-story-v2.mp4", portrait: true },
       { image: "/images/chop-chop-bloom/chop-chop-bloom-postcard-v2.jpg", portrait: true },
+      "/images/chop-chop-bloom/chop-chop-bloom-billboard-2.jpg",
       {
         row: [
-          { video: "/images/chop-chop-bloom/chop-chop-bloom-flower-karte.mp4", portrait: true, ratio: "4 / 5" },
           { video: "/images/chop-chop-bloom/chop-chop-bloom-garden-shears.mp4", portrait: true, ratio: "3 / 4" },
+          { video: "/images/chop-chop-bloom/chop-chop-bloom-leder-cards-v2.mp4", portrait: true, ratio: "4 / 5" },
         ],
-        cols: "0.8fr 0.75fr",
+        cols: "0.75fr 0.8fr",
       },
-      "/images/chop-chop-bloom/chop-chop-bloom-billboard-2.jpg",
+      { video: "/images/chop-chop-bloom/chop-chop-bloom-flower-karte.mp4", portrait: true, center: true },
     ],
   },
   {
